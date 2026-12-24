@@ -88,13 +88,15 @@ npx vitest run -t "splits records"
 Interactive extension host: open this folder in VS Code and press **F5** ("Run Extension"). The launch
 config runs `npm run build` first via `.vscode/tasks.json`.
 
-CI (`.github/workflows/ci.yml`) runs on push/PR to `main` or `master`: `npm ci && npm test && npm run
+CI (`.github/workflows/ci.yml`) runs on pushes to `main` or `master` and on PRs to them from a branch here: `npm ci && npm test && npm run
 package`. Packaging is the final gate — a build that passes tests but fails `vsce package` (e.g. bad
 `package.json` field, missing `LICENSE`, over-size bundle) will fail CI.
 
-Pull requests from forks run no CI job: this repo is public and the runners are our own. GitHub shows the skipped
-checks as passed, and a fork can edit the workflows, so read the whole diff (`.github/` too) before approving a run,
-then push the commits to a branch here to run CI.
+Pull requests from forks run no CI job: this repo is public and the runners are our own. They show one
+skipped `build` check, which is not a pass.
+Never approve a fork's run: with unchanged workflows nothing runs, with changed ones the fork's code runs on our
+runners. To test such a PR, read its whole diff (`.github/` too), push its commits to a branch here and open a PR
+from that branch. Merge that PR, not the fork's.
 
 There is no linter and no formatter configured. Do not add one without asking; the package deliberately
 has a minimal devDependency list.
