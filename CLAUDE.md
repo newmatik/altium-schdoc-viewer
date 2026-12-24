@@ -92,6 +92,10 @@ CI (`.github/workflows/ci.yml`) runs on push/PR to `main` or `master`: `npm ci &
 package`. Packaging is the final gate — a build that passes tests but fails `vsce package` (e.g. bad
 `package.json` field, missing `LICENSE`, over-size bundle) will fail CI.
 
+Pull requests from forks run no CI job: this repo is public and the runners are our own. GitHub shows the skipped
+checks as passed, and a fork can edit the workflows, so read the whole diff (`.github/` too) before approving a run,
+then push the commits to a branch here to run CI.
+
 There is no linter and no formatter configured. Do not add one without asking; the package deliberately
 has a minimal devDependency list.
 
