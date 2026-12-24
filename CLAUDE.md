@@ -41,8 +41,8 @@ this rule.** If you need a test fixture that exercises real records, the options
 2. Use a truly open-source / public-domain schematic as a fixture. Check the license before
    adding. Document provenance in `test/fixtures/README.md`.
 3. Keep a customer fixture **only on the local filesystem**, outside Git. All tests that depend on
-   a fixture wrap their `describe` in `describe.skipIf(!fs.existsSync(fixture))` so CI and forks
-   pass without it.
+   a fixture wrap their `describe` in `describe.skipIf(!fs.existsSync(fixture))` so CI and local
+   runs in forks pass without it.
 
 Before every commit, run `git diff --name-only --cached` and visually confirm no customer material is
 staged. `git add -A` and `git add .` are banned in this repo — prefer named paths (`git add src/foo.ts`)
@@ -92,11 +92,11 @@ CI (`.github/workflows/ci.yml`) runs on pushes to `main` or `master` and on PRs 
 package`. Packaging is the final gate — a build that passes tests but fails `vsce package` (e.g. bad
 `package.json` field, missing `LICENSE`, over-size bundle) will fail CI.
 
-Pull requests from forks run no CI job: this repo is public and the runners are our own. They show one
-skipped `build` check, which is not a pass.
-Never approve a fork's run: with unchanged workflows nothing runs, with changed ones the fork's code runs on our
-runners. To test such a PR, read its whole diff (`.github/` too), push its commits to a branch here and open a PR
-from that branch. Merge that PR, not the fork's.
+Pull requests from forks run no CI job: this repo is public and the runners are our own. Never approve a
+fork's run: with changed workflows the fork's code runs on our runners, with unchanged ones nothing runs
+and GitHub counts the skipped checks as passed. To test such a PR, read its whole diff (`.github/` too),
+push exactly the commit you read to a branch here and open a PR from that branch. Merge that PR and close
+the fork's.
 
 There is no linter and no formatter configured. Do not add one without asking; the package deliberately
 has a minimal devDependency list.
